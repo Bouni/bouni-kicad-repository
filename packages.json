@@ -743,6 +743,16 @@
                     "download_size": 259632,
                     "download_url": "https://github.com/Bouni/kicad-jlcpcb-tools/releases/download/2026.04.03/KiCAD-PCM-2026.04.03.zip",
                     "install_size": 746542
+                },
+                {
+                    "version": "2026.12.10",
+                    "status": "testing",
+                    "kicad_version": "7.0",
+                    "kicad_version_max": "10.0",
+                    "download_sha256": "8f2ba297eb777078921b7b70ac61f0d2905115f4dc8d36ad6d3fb8dc5776003a",
+                    "download_size": 1934716,
+                    "download_url": "https://github.com/Bouni/kicad-jlcpcb-tools/releases/download/2026.12.10/KiCAD-PCM-2026.12.10.zip",
+                    "install_size": 5179262
                 }
             ]
         }
