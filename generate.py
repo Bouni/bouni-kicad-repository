@@ -30,7 +30,11 @@ STATUS=sys.argv[8] if len(sys.argv) > 8 else ""
 # Nightly builds come one a day. Keep the newest few, so the version list in
 # KiCad's Plugin and Content Manager stays short. KiCad keeps the entry of an
 # installed version that the repository drops, so anyone on a pruned nightly is
-# still offered newer ones.
+# still offered newer ones. An older nightly stays as well while no newer one
+# installs on every KiCad version it does: KiCad offers a nightly user the
+# newest version their KiCad can install, of any status, so dropping the last
+# nightly for some KiCad would offer its users a release and move them to the
+# stable track.
 DEVELOPMENT_KEEP = 14
 
 # KiCad checks packages.json against its PCM schema, and one bad entry stops the
@@ -46,6 +50,17 @@ for value in (KICAD_VERSION, KICAD_VERSION_MAX):
 def version_tuple(value, missing):
     parts = [int(part) for part in value.split(".")]
     return tuple(parts + [missing] * (3 - len(parts)))
+
+def kicad_range(version):
+    """The entry's KiCad versions as tuples; a maximum of None means no limit."""
+    maximum = version.get("kicad_version_max")
+    return (version_tuple(version.get("kicad_version", "6.0"), 0),
+            version_tuple(maximum, 999) if maximum else None)
+
+def installs_wherever(newer, older):
+    """Whether newer installs on every KiCad version older does."""
+    (low, high), (old_low, old_high) = kicad_range(newer), kicad_range(older)
+    return low <= old_low and (high is None or (old_high is not None and high >= old_high))
 
 # KiCad fills a missing part with 0 in a minimum and 999 in a maximum. A range
 # that no KiCad falls inside would hide the release from everyone.
@@ -91,9 +106,12 @@ with open("packages.json", "r+") as f:
         versions.append(info)
     development = [v for v in versions if v["status"] == "development"]
     development.sort(key=lambda v: version_tuple(v["version"], 0), reverse=True)
-    for old in development[DEVELOPMENT_KEEP:]:
+    for i in range(DEVELOPMENT_KEEP, len(development)):
+        old = development[i]
+        if not any(installs_wherever(newer, old) for newer in development[:i]):
+            continue
         if old is info:
-            sys.exit(f"{VERSION} is older than the newest {DEVELOPMENT_KEEP} development versions and would be dropped at once")
+            sys.exit(f"{VERSION} would be dropped at once: it is older than the newest {DEVELOPMENT_KEEP} development versions, and a newer one installs on every KiCad version it does")
         versions.remove(old)
     f.seek(0)
     json.dump(data, f, indent=4)
