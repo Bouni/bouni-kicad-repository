@@ -746,7 +746,7 @@
                 },
                 {
                     "version": "2026.12.10",
-                    "status": "testing",
+                    "status": "stable",
                     "kicad_version": "7.0",
                     "kicad_version_max": "10.0",
                     "download_sha256": "ecfbf26e5bb2b91a19e9000dfb4be3207ff1cc37bb716394e3db595597224565",

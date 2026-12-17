@@ -8,9 +8,9 @@
     },
     "name": "Bouni's KiCad repository",
     "packages": {
-        "sha256": "1d3335d0478c8740c0482e6c4ce697e58ededb9a65abd929d8f71c12300666a4",
-        "update_time_utc": "2026-12-17 08:28:52",
-        "update_timestamp": 1797496132,
+        "sha256": "73c4de2eb77b1c1728b072b3c55d37943ca02e59417c0425a65201a3bc6008a8",
+        "update_time_utc": "2026-12-17 08:33:16",
+        "update_timestamp": 1797496396,
         "url": "https://raw.githubusercontent.com/Bouni/bouni-kicad-repository/main/packages.json"
     },
     "resources": {
