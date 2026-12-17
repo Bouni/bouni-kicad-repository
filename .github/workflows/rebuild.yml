@@ -26,7 +26,7 @@ on:
         required: false
         default: ''
       STATUS:
-        description: 'stable, testing or development; empty means stable for a new version'
+        description: 'stable, testing, development or deprecated. Empty keeps the status of a version already listed and makes a new three-part version stable; any other new version needs a status'
         required: false
         default: ''
 # Nightly builds and releases both start this workflow. Two runs at once would
