@@ -27,15 +27,18 @@ KICAD_VERSION=KICAD_VERSION or "6.0"
 # the installed version, so nobody on a stable or testing version is offered
 # them, and someone who installs one is offered every newer nightly.
 STATUS=sys.argv[8] if len(sys.argv) > 8 else ""
-# Nightly builds come one a day. Keep the newest few, so the version list in
-# KiCad's Plugin and Content Manager stays short. KiCad keeps the entry of an
+# Nightly builds come at most one a day. Keep the newest seven, so the version
+# list in KiCad's Plugin and Content Manager stays short: every nightly that
+# installs on a user's KiCad shows in it by default, above the releases, and the
+# button that installs a chosen version sits below the whole list. KiCad keeps
+# the entry of an
 # installed version that the repository drops, so anyone on a pruned nightly is
 # still offered newer ones. An older nightly stays as well while no newer one
 # installs on every KiCad version it does: KiCad offers a nightly user the
 # newest version their KiCad can install, of any status, so dropping the last
 # nightly for some KiCad would offer its users a release and move them to the
 # stable track.
-DEVELOPMENT_KEEP = 14
+DEVELOPMENT_KEEP = 7
 
 # KiCad checks packages.json against its PCM schema, and one bad entry stops the
 # whole repository from loading, so refuse anything the schema would reject.
