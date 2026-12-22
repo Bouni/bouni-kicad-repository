@@ -67,8 +67,23 @@ def installs_wherever(newer, older):
 if KICAD_VERSION_MAX and version_tuple(KICAD_VERSION, 0) > version_tuple(KICAD_VERSION_MAX, 999):
     sys.exit(f"Empty KiCad range: {KICAD_VERSION} is above {KICAD_VERSION_MAX}")
 
+# What an update must not delete: the user's settings, and the folder with their
+# corrections, part preferences and downloaded parts databases. KiCad deletes
+# the plugin's folder before it unpacks a new version, except for files matching
+# these regular expressions. It searches for them anywhere in paths like
+# plugins/com_github_bouni_kicad-jlcpcb-tools/settings.json, which start with a
+# slash in some KiCad versions, so do not anchor them at the start. For an
+# update from a repository KiCad reads them only here, not from the
+# metadata.json in the zip, so keep them the same as in
+# PCM/metadata.template.json of kicad-jlcpcb-tools.
+KEEP_ON_UPDATE = [
+    r"plugins/[^/]+/settings\.json$",
+    r"plugins/[^/]+/jlcpcb/",
+]
+
 with open("packages.json", "r+") as f:
     data = json.load(f)
+    data["packages"][0]["keep_on_update"] = KEEP_ON_UPDATE
     versions = data["packages"][0]["versions"]
     # An entry is matched by its version alone. Publishing two archives for one
     # version, such as a SWIG build and an IPC build for KiCad 11, will need a
