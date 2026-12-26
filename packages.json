@@ -823,6 +823,16 @@
                     "download_size": 1982240,
                     "download_url": "https://github.com/Bouni/kicad-jlcpcb-tools/releases/download/nightly-2026-12-23/KiCAD-PCM-nightly-2026-12-23.zip",
                     "install_size": 5327444
+                },
+                {
+                    "version": "2026.1226",
+                    "status": "development",
+                    "kicad_version": "7.0",
+                    "kicad_version_max": "10.0",
+                    "download_sha256": "44eabfa5673e50e87adc221b795d83d4b2a3e2797b1569c35a0e74b9fb450cdc",
+                    "download_size": 1984314,
+                    "download_url": "https://github.com/Bouni/kicad-jlcpcb-tools/releases/download/nightly-2026-12-26/KiCAD-PCM-nightly-2026-12-26.zip",
+                    "install_size": 5333109
                 }
             ],
             "keep_on_update": [
